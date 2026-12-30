@@ -1,0 +1,60 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home - Notes Management System{% endblock %}
+
+{% block content %}
+
+<div class="container text-center mt-5">
+
+    <h1 class="text-primary">Welcome to Notes Management System</h1>
+
+    <p class="lead mt-3">
+        Organize your thoughts and manage your notes easily in one place.
+    </p>
+
+    <p>
+        This application helps you create, view, update and delete your personal notes.
+        You can securely manage your notes after logging into your account.
+    </p>
+
+    <div class="mt-4">
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-2">
+            Get Started
+        </a>
+
+        <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg">
+            Login
+        </a>
+    </div>
+
+</div>
+
+<div class="container mt-5">
+    <div class="row text-center">
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-4 h-100">
+                <h4>Create Notes</h4>
+                <p>Write and save your important information easily.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-4 h-100">
+                <h4>Update Notes</h4>
+                <p>Edit your saved notes whenever you need.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-4 h-100">
+                <h4>Manage Notes</h4>
+                <p>View and delete notes that you no longer need.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
