@@ -22,6 +22,27 @@
 
     <h4 class="mb-3">My Notes</h4>
 
+    <!-- Search Notes -->
+    <form method="GET" action="{{ url_for('dashboard') }}" class="mb-4">
+        <div class="input-group">
+            <input type="text"
+                   name="search"
+                   class="form-control"
+                   placeholder="Search notes by title or content..."
+                   value="{{ search }}">
+
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+
+            {% if search %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                    Clear
+                </a>
+            {% endif %}
+        </div>
+    </form>
+
     {% if notes %}
 
         <div class="row">
@@ -80,14 +101,28 @@
     {% else %}
 
         <div class="text-center p-5 border rounded">
-            <h5>No Notes Available</h5>
-            <p class="text-muted">
-                You have not created any notes yet.
-            </p>
 
-            <a href="{{ url_for('add_note') }}" class="btn btn-primary">
-                Create Your First Note
-            </a>
+            {% if search %}
+                <h5>No Matching Notes Found</h5>
+                <p class="text-muted">
+                    No notes found for "{{ search }}". Try another keyword.
+                </p>
+
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+                    Show All Notes
+                </a>
+
+            {% else %}
+                <h5>No Notes Available</h5>
+                <p class="text-muted">
+                    You have not created any notes yet.
+                </p>
+
+                <a href="{{ url_for('add_note') }}" class="btn btn-primary">
+                    Create Your First Note
+                </a>
+            {% endif %}
+
         </div>
 
     {% endif %}

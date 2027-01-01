@@ -1,3 +1,4 @@
+
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 import sqlite3
 import os
@@ -214,25 +215,47 @@ def forgot_password():
     return render_template("forgot_password.html")
 
 
-# Dashboard Page
+# Dashboard Page with Search Notes Feature
 @app.route("/dashboard")
 @login_required
 def dashboard():
 
     db = None
 
+    # Get search text from the search bar
+    search = request.args.get("search", "").strip()
+
     try:
         db = get_db_connection()
 
-        notes = db.execute(
-            """SELECT id, title, content, created_at
-               FROM notes
-               WHERE user_id = ?
-               ORDER BY id DESC""",
-            (session["user_id"],)
-        ).fetchall()
+        if search:
+            notes = db.execute(
+                """SELECT id, title, content, created_at
+                   FROM notes
+                   WHERE user_id = ?
+                   AND (title LIKE ? OR content LIKE ?)
+                   ORDER BY id DESC""",
+                (
+                    session["user_id"],
+                    f"%{search}%",
+                    f"%{search}%"
+                )
+            ).fetchall()
 
-        return render_template("dashboard.html", notes=notes)
+        else:
+            notes = db.execute(
+                """SELECT id, title, content, created_at
+                   FROM notes
+                   WHERE user_id = ?
+                   ORDER BY id DESC""",
+                (session["user_id"],)
+            ).fetchall()
+
+        return render_template(
+            "dashboard.html",
+            notes=notes,
+            search=search
+        )
 
     except sqlite3.Error as e:
         flash("Unable to load notes.", "danger")
